@@ -4,6 +4,8 @@ services:
     runtime: node
     plan: free
     region: oregon
+    repo: https://github.com/Pruthvi-WD/Queue_management
+    branch: master
     buildCommand: npm ci --include=dev && npm run build
     startCommand: npm run start:prod
     healthCheckPath: /api/health
