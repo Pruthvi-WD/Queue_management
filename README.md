@@ -183,11 +183,11 @@ npm run start:prod
 Open your browser to: **`http://localhost:3000`**
 
 ### Option D — Temporary Render Test Deployment
-The root `render.yaml` defines a free Render web service and PostgreSQL database in Singapore. To deploy:
+The root `render.yaml` targets the existing `civicqueue` web service and its PostgreSQL database in Oregon. Applying this Blueprint replaces the service's current source with this repository. To deploy:
 
-1. Put the project in a **private GitHub repository** and connect that repository to Render. The `.gitignore` excludes local uploads and the local Firebase config.
-2. In the Render Dashboard, choose **New → Blueprint**, select the repository, and apply the `render.yaml` Blueprint.
-3. Wait for the web service and database to become available. The first successful deploy runs `npm run db:push` once to initialize the database. Open the service URL and check `/api/health`.
+1. Connect the GitHub repository containing this project to Render. The `.gitignore` excludes local uploads, Firebase config, and AI Studio artifacts.
+2. In the Render Dashboard, sync the Blueprint with `render.yaml` and review the service and database changes before applying them.
+3. Wait for the web service and database to become available. The Blueprint runs `npm run db:push` as an initial deploy hook to initialize the database. Open the service URL and check `/api/health`.
 
 This is for testing only: Render's free web service can sleep after inactivity, its filesystem is ephemeral, and the free PostgreSQL database expires 30 days after creation (with a 14-day recovery window before deletion). Do not use it for production or real citizen data. Future schema changes must be applied to the database before deploying code that depends on them.
 
